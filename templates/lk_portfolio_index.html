@@ -1,0 +1,175 @@
+{% include "header.html" %}
+{% include "nav.html" %}
+<body class="is-preload">
+
+<!-- Wrapper -->
+<div id="wrapper">
+
+
+    <!-- Header -->
+    <header id="header" class="alt">
+        <h1>Hi! I'm Lydia</h1>
+        <h2>I'm a Data Analyst based in Northern Virginia who's passionate about advancing climate action initiatives
+            through data-driven solutions.</h2>
+    </header>
+
+    <!-- Nav -->
+    <nav id="nav-index">
+        <ul>
+            <li><a href="#about" class="active">About</a></li>
+            <li><a href="#resume">Resume</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- Main -->
+    <div id="main">
+
+        <!-- Introduction -->
+        <section id="about" class="main">
+            <div class="spotlight">
+                <div class="content">
+                    <header class="major">
+                        <h2>About Me</h2>
+                    </header>
+                    <p>I’m a mission-driven data analyst with a strong commitment to sustainability and climate justice.
+                        With a background in engineering and data analysis, I leverage my data skills to support climate
+                        action, drive land conservation efforts, and promote climate justice.<br><br></p>
+                    <ul class="actions">
+                        <li><a href="{{url_for('about')}}" class="button">Learn More</a></li>
+                    </ul>
+                </div>
+                <span class="image"><img src="{{img_src}}me.webp" alt=""/></span>
+            </div>
+        </section>
+
+        <!-- First Section -->
+        <section id="resume" class="main special">
+            <header class="major">
+                <h2>Resume Highlights</h2>
+            </header>
+            <ul class="features">
+                <li>
+                    <span class="icon solid major style1 fa-briefcase"></span>
+                    <h3>Work Experience</h3>
+                    <p>
+                        &bull; <b>Project Engineer, Economic Development</b><br>
+                        Timmons Group<br>
+                        July 2022 - August 2024
+                    </p>
+                </li>
+                <li>
+                    <span class="icon solid major style3 fa-solid fa-hand-holding-heart"></span>
+                    <h3>Volunteer Experience</h3>
+                    <p>
+                        &bull; <b>Socialization and Thirft Store Volunteer</b><br>
+                        Humane Society of Fairfax County<br>
+                        August 2025 - Present<br>
+
+                        &bull; <b>Lost Cats Virginia Facebook Page Lead</b><br>
+                        Pet FBI<br>
+                        January 2025 - Present<br>
+
+                        &bull; <b>Advocate</b><br>
+                        Virginia League of Conservation Voters<br>
+                        January 2025 - Present<br>
+
+                        &bull; <b>Socialization and Foster Volunteer</b><br>
+                        Feline Foundation of Greater Washington<br>
+                        August 2024 - Present<br>
+                    </p>
+                </li>
+                <li>
+                    <span class="icon solid major style5 fa-solid fa-desktop"></span>
+                    <h3>Professional Development</h3>
+                    <p>&bull; <b>Google Project Management Professional Certificate</b><br>
+                        VetJobs + Grow with Google<br>
+                        anticipated October 2025<br>
+
+                        &bull; <b>Google Data Analytics Professional Certificate</b><br>
+                        Hiring Our Heroes' Career Forward Program<br>
+                        July 2025<br>
+
+                        &bull; <b>Green Digital Certificate</b><br>
+                        INCO Academy<br>
+                        June 2025<br>
+
+                        &bull; <b>Sustainable Project Management: Strategies to Boost Social, Economic, and
+                            Environmental Impact</b><br>
+                        LinkedIn Learning<br>
+                        April 2025<br>
+
+                        &bull; <b>GIS for Climate Action MOOC</b><br>
+                        ESRI<br>
+                        March 2025<br>
+
+                        &bull; <b>Learning Design for Sustainability</b><br>
+                        LinkedIn Learning<br>
+                        March 2025<br>
+
+                        &bull; <b>100 Days of Code: The Complete Python Bootcamp</b><br>
+                        Udemy<br>
+                        February 2025<br>
+
+                        &bull; <b>Intro to SQL</b><br>
+                        Kaggle<br>
+                        September 2024<br>
+
+                        &bull; <b>Going Places with Spatial Analysis MOOC</b><br>
+                        Esri<br>
+                        March 2023<br>
+                    </p>
+                </li>
+            </ul>
+            <footer class="major">
+                <ul class="actions special">
+                    <li><a href="{{url_for('resume')}}" class="button">Full Resume</a></li>
+                </ul>
+            </footer>
+        </section>
+
+        <!-- Get Started -->
+        <section id="contact" class="main special">
+            <header class="major">
+                <h2>Contact</h2>
+                <p>{{subheader}}</p>
+            </header>
+            <form method="POST" action="/">
+                {% include "contact_form.html" %}
+            </form>
+        </section>
+
+    </div>
+    <!--footer-->
+    <footer id="footer">
+        <section>
+            <h2>Connect</h2>
+
+            <dl class="alt">
+                <dt>Location</dt>
+                <dd>Reston, VA, USA</dd>
+                <dt>Phone</dt>
+                <dd>703.340.4316</dd>
+                <dt>Email</dt>
+                <dd>lydiak.work@gmail.com</dd>
+            </dl>
+            <ul class="icons">
+                <li><a href="https://www.linkedin.com/in/lydiakidwell" class="icon brands fa-linkedin alt"><span
+                        class="label">Linkedin</span></a></li>
+                <li><a href="https://github.com/lydsk22" class="icon brands fa-github alt"><span
+                        class="label">GitHub</span></a></li>
+                <li><a href="https://www.goodreads.com/lydiakidwell " class="icon brands fa-goodreads-g alt"><span
+                        class="label">Goodreads</span></a></li>
+            </ul>
+        </section>
+        <p class="copyright">&copy; {{ current_year }} All Rights Reserved by Lydia Kidwell. Template: <a
+                href="https://html5up.net/stellar" target="_blank" rel="noopener noreferrer">HTML5 UP</a>.</p>
+    </footer>
+
+
+</div>
+<!--scripts-->
+{% include "scripts.html" %}
+
+</body>
