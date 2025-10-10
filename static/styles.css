@@ -1,5 +1,21 @@
 @import url('https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 
+/*reference
+ *//* Extra small devices (phones, 600px and down) *//*
+@media only screen and (max-width: 600px) {...}
+
+*//* Small devices (portrait tablets and large phones, 600px and up) *//*
+@media only screen and (min-width: 600px) {...}
+
+*//* Medium devices (landscape tablets, 768px and up) *//*
+@media only screen and (min-width: 768px) {...}
+
+*//* Large devices (laptops/desktops, 992px and up) *//*
+@media only screen and (min-width: 992px) {...}
+
+*//* Extra large devices (large laptops and desktops, 1200px and up) *//*
+@media only screen and (min-width: 1200px) {...} */
+
 * {
 	margin: 0;
 	padding: 0;
@@ -19,19 +35,19 @@
     /*font size*/
     --h1-font-size: calc(var(--min-font-size) * 5);
     --h2-font-size: calc(var(--min-font-size) * 3);
-    --h3-font-size: calc(var(--min-font-size) * 2);
-    --nav-font-size: calc(var(--min-font-size) * 2);
-    --h4-font-size: calc(var(--min-font-size) * 1.5);
+    --h3-font-size: calc(var(--min-font-size) * 2.5);
+    --nav-font-size: calc(var(--min-font-size) * 1.75);
+    --h4-font-size: calc(var(--min-font-size) * 1.75);
     --p-font-size: var(--min-font-size);
     --min-font-size: 1rem;
 
     /*line height*/
-    --h1-line-height: calc(var(--h1-font-size) * 2);
-    --h2-line-height: calc(var(--h2-font-size) * 2);
-    --h3-line-height: calc(var(--h3-font-size) * 2);
-    --h4-line-height: calc(var(--h4-font-size) * 2);
-    --nav-line-height: calc(var(--nav-font-size) * 2);
-    --p-line-height: calc(var(--p-font-size) * 2);
+    --h1-line-height: calc(var(--h1-font-size) * 1.25);
+    --h2-line-height: calc(var(--h2-font-size) * 1.25);
+    --h3-line-height: calc(var(--h3-font-size) * 1.25);
+    --h4-line-height: calc(var(--h4-font-size) * 1.25);
+    --nav-line-height: calc(var(--nav-font-size) * 1.25);
+    --p-line-height: calc(var(--p-font-size) * 1.5);
 
     /*fonts*/
     --body-font: 'Montserrat', sans-serif;
@@ -45,44 +61,20 @@
 
     --wrapper-max-width: calc(100% - 4rem);
     --wrapper-width: 64rem;
-    --max-width: calc(var(--wrapper-max-width) - (var(--wrapper-width) * 2));
+    --max-width: calc(var(--wrapper-width) - (var(--padding-x) * 2));
     --max-height: 720px;
 
-    --phone-width: 250px;
+    --phone-height: 380px;
 
-    --headshot-diameter: 350px;
+    --headshot-diameter: 300px;
     --thumbnail-height: calc(var(--headshot-diameter) + 10px);
     --headshot-radius: calc(var(--headshot-diameter) / 2);
     --headshot-border-radius: calc(var(--headshot-radius) + 5px);
+    --headshot-size-change: 0.75;
 
-    /*from mattraburn.com, explore*/
-    /*--spacing: .25rem;
-    --container-xl: 36rem;
-    --container-2xl: 42rem;
-    --container-4xl: 56rem;
-    --container-6xl: 72rem;
-    --text-xs: .75rem;
-    --text-xs--line-height: calc(1/.75);
-    --text-sm: .875rem;
-    --text-sm--line-height: calc(1.25/.875);
-    --text-lg: 1.125rem;
-    --text-lg--line-height: calc(1.75/1.125);
-    --text-xl: 1.25rem;
-    --text-xl--line-height: calc(1.75/1.25);
-    --text-2xl: 1.5rem;
-    --text-2xl--line-height: calc(2/1.5);
-    --text-3xl: 1.875rem;
-    --text-3xl--line-height: calc(2.25/1.875);
-    --text-4xl: 2.25rem;
-    --text-4xl--line-height: calc(2.5/2.25);
-    --text-5xl: 3rem;
-    --text-5xl--line-height: 1;
-    --text-6xl: 3.75rem;
-    --text-6xl--line-height: 1;
-    --text-7xl: 4.5rem;
-    --text-7xl--line-height: 1;
-    --text-8xl: 6rem;
-    --text-8xl--line-height: 1;*/
+    --outer-border-radius: 1rem;
+    --inner-border-radius: 0.5rem;
+
 }
 
 body {
@@ -104,12 +96,10 @@ nav {
 	overflow: hidden;
 	z-index: 100;
 
-
-
 	& ul li {
 		display: inline-block;
-		margin: 0 0.5rem;
-		padding: 0.5rem;
+		/*margin: var(--margin-y) var(--margin-x);*/
+        padding: var(--padding-y) var(--padding-x);
 		vertical-align: middle;
 		text-decoration: none;
 
@@ -119,21 +109,16 @@ nav {
 		    font-family: var(--heading-font);
 		    font-weight: bold;
 		    text-decoration: none;
+
 		    line-height: var(--nav-line-height);
-
-            /*match to ul li padding*/
-		    padding: 0.5rem;
-
-			& .active {
-                border-size: 1rem;
-                border-color: var(--kc-yellow);
-                border-radius: 1rem;
-			}
+		    /*calc is so that there's space between the background color (when hovering) and the top and bottom
+		    of nav box*/
+            padding: calc(var(--padding-y) / 2) var(--padding-x);
 		}
 
 		& a:hover {
 			background-color: rgba(222, 222, 222, 0.25);
-			border-radius: 1rem;
+			border-radius: var(--outer-border-radius);
 	    }
 	}
 }
@@ -167,17 +152,16 @@ header {
     box-shadow: var(--shadow-border);
 }
 
-#main {
-    margin: 2rem;
-    padding: 1rem;
-
-	border-radius: 1rem;
+main {
+    margin: var(--margin-y) var(--margin-x);
+    padding: var(--padding-y) var(--padding-x);
+    display: inline-block;
+	border-radius: var(--outer-border-radius);
 
 	& h3 {
         font-family: var(--heading-font);
         font-size: var(--h3-font-size);
         line-height: var(--h3-line-height);
-        margin-bottom: 1rem;
 
         background-image: linear-gradient(to right, var(--kc-blue), var(--kc-pink));
         background-repeat: no-repeat;
@@ -190,31 +174,31 @@ header {
         font-weight: bold;
         font-size: var(--h4-font-size);
         line-height: var(--h4-line-height);
-        margin: 0rem 0rem 0rem 1rem;
+        margin-bottom: var(--margin-y);
     }
 
     & section {
-        padding: 1rem;
-        margin: 1rem;
+        margin: var(--margin-y) var(--margin-x);
+        padding: var(--padding-y) var(--padding-x);
         background-color: #ffffff;
-        border-radius: 0.5rem;
-        width: 100%
-        height: auto;
+        border-radius: var(--inner-border-radius);
+
 
         & div.card-header {
-	        margin: 1rem;
+	        margin: var(--margin-y) var(--margin-x);
 	    }
 
         & div.card{
-            margin: 0 1rem;
-            padding: 1rem 0;
+            margin: auto;
+            padding: var(--padding-y) var(--padding-x);
+            justify-content: center;
+            /*display: inline-block;*/
 
             & div.content {
-                padding: 1rem 1rem;
-                display: inline-block;
-                position: relative;
-                vertical-align: middle;
                 margin: auto;
+                padding: var(--padding-y) var(--padding-x);
+                position: relative;
+                display: inline-block;
 
                 & p {
 
@@ -244,38 +228,36 @@ header {
 
 
                 & p.bio {
-                    display: inline-block;
+                    max-width: calc(var(--headshot-diameter) * .9);
                     vertical-align: top;
                     text-align: center;
-                    /*calc is 100% - left and right margin of headshot (2rem) * 2 - width of thumbnail (350px)*/
-                    width: calc(45%);
-                    margin: 2rem 1rem;
+                    margin: var(--margin-y) auto;
                 }
             }
         }
     }
 }
 
-
-.slide {
-    border-radius: 1rem;
-    width: 90%;
-    height: auto;
-    /*match top bottom margin with p line height*/
-    margin: 2rem auto;
-}
-
-.phone {
-    width: var(--phone-width);
-    /*height: ;*/
-    float: right;
-    /*match top bottom margin with p line height*/
+iframe {
+    aspect-ratio: 16 / 9;
+    width: 100% !important;
     margin: auto;
 }
 
+.slide {
+    border-radius: var(--outer-border-radius);
+    width: 90%;
+    /*match top bottom margin with p line height*/
+    margin: var(--p-line-height) auto;
+}
+
+.phone {
+    height: var(--phone-height);
+    aspect-ratio: 378 / 727;
+    margin: auto;
+}
 
 .gradient-border {
-    display: inline-block;
     background-image: linear-gradient(330deg, var(--kc-pink) 15%, var(--kc-blue) 85%);
     background-size: calc(var(--headshot-border-radius) * 2) calc(var(--headshot-border-radius) * 2);
     background-repeat: no-repeat;
@@ -287,7 +269,7 @@ header {
     width: var(--thumbnail-height);
     height: var(--thumbnail-height);
     overflow: hidden;
-    margin: 0 1rem;
+    margin: var(--margin-y) auto;
 }
 
 .headshot {
@@ -298,6 +280,39 @@ header {
     transform: translate(-50%,-50%);
     object-fit: contain;
     clip-path: circle(var(--headshot-radius));
+}
+
+
+.flex-container {
+    margin: auto;
+    padding: calc(var(--padding-y) * 2) calc(var(--padding-x) * 2);
+    display: flex;
+    justify-content: center;
+}
+
+.float-left, .float-right {
+    display: inline-block;
+    margin: auto;
+    width: 49.5%;
+    vertical-align: top;
+
+}
+
+.float-right {
+    float: right;
+}
+
+.float-left {
+    float: left;
+}
+
+
+@media only screen and (max-width: 768px) {
+    .float-right, .float-left {
+       float: none;
+       margin: var(--margin-x) auto;
+       width: 100%;
+    }
 }
 
 #lydia {
@@ -312,21 +327,46 @@ header {
     top: 50%;
 }
 
-#current-state {
-    display: block;
-    float: left;
-    /*calc is 100% - left and right margin of phone (2rem) * 2 - width of phone (160px)*/
-    width: calc(100% - 6rem - 175px);
+
+@media only screen and (max-width: 900px) {
+    .gradient-border {
+        background-image: linear-gradient(330deg, var(--kc-pink) 15%, var(--kc-blue) 85%);
+        background-size: calc(var(--headshot-border-radius) * 2 * var(--headshot-size-change)) calc(var(--headshot-border-radius) * 2 * var(--headshot-size-change));
+        background-repeat: no-repeat;
+        clip-path: circle(calc(var(--headshot-border-radius) * var(--headshot-size-change)));
+    }
+
+    .thumbnail {
+        position: relative;
+        width: calc(var(--thumbnail-height) * var(--headshot-size-change));
+        height: calc(var(--thumbnail-height) * var(--headshot-size-change));
+        overflow: hidden;
+        margin: var(--margin-y) auto;
+    }
+
+    .headshot {
+        height: calc(var(--headshot-radius) * 2 * var(--headshot-size-change));
+        position: absolute;
+        -webkit-transform: translate(-50%,-50%);
+        -ms-transform: translate(-50%,-50%);
+        transform: translate(-50%,-50%);
+        object-fit: contain;
+        clip-path: circle(calc(var(--headshot-radius) * var(--headshot-size-change)));
+    }
+
+   #lydia {
+        height: calc(var(--headshot-diameter) * 1.2 * var(--headshot-size-change));
+        left: 50%;
+        top: 50%;
+    }
+
+    #veronica {
+        height: calc(var(--headshot-diameter) * 1.05 * var(--headshot-size-change));
+        left: 50%;
+        top: 50%;
+    }
 }
 
-.row {
-    display: flex;
-}
-/*
-.column {
-    flex: 33%;
-    padding: 1rem;
-}*/
 
 footer {
 
@@ -334,7 +374,7 @@ footer {
     background-color: var(--kc-blue);
 	text-align: center;
 	vertical-align: middle;
-	padding: 2rem 0 0 2rem;
+	padding: var(--padding-y) var(--padding-x);
 	width: 100%;
 	bottom: 0;
 	z-index:0;
@@ -342,7 +382,7 @@ footer {
 	margin-top: 5rem;
 
     & section {
-        width: calc(50% - 2em);
+        margin: var(--margin-y) var(--margin-x);
 
 		& dl {
 		    text-decoration: none;
